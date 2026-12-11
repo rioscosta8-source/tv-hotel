@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Nacional — Informações</title>
+<style>
+  /* Tela de TV 16:9: tudo medido pela largura (vw) para caber sem rolar em qualquer TV. */
+  :root { --fundo:#14110f; --cartao:#201b17; --linha:#3a3029; --texto:#f4ede4; --suave:#bfb2a3; --destaque:#e2a65b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--fundo); color:var(--texto); font-family:"Helvetica Neue",Roboto,Arial,sans-serif; overflow:hidden; }
+  body { width:100vw; height:56.25vw; max-height:100vh; padding:2.6vw 3.2vw; display:flex; flex-direction:column; gap:1.8vw; }
+  header { display:flex; justify-content:space-between; align-items:baseline; border-bottom:.12vw solid var(--linha); padding-bottom:1.2vw; }
+  h1 { font-size:3.2vw; font-weight:600; letter-spacing:.02em; }
+  h1 span { color:var(--destaque); }
+  #relogio { font-size:2.6vw; color:var(--suave); font-variant-numeric:tabular-nums; }
+  main { flex:1; display:grid; grid-template-columns:1.05fr 1fr 1.15fr; gap:1.8vw; min-height:0; }
+  .cartao { background:var(--cartao); border:.08vw solid var(--linha); border-radius:1vw; padding:1.6vw 1.8vw; display:flex; flex-direction:column; gap:1vw; min-height:0; }
+  h2 { font-size:1.25vw; text-transform:uppercase; letter-spacing:.14em; color:var(--destaque); font-weight:600; }
+  .grande { font-size:2.3vw; font-weight:600; }
+  .medio { font-size:1.6vw; }
+  .suave { color:var(--suave); }
+  .coluna { display:flex; flex-direction:column; gap:1.8vw; min-height:0; }
+  .wifi { flex-direction:row; align-items:center; gap:1.6vw; }
+  .wifi img { width:9vw; height:9vw; background:#fff; border-radius:.5vw; padding:.4vw; flex:none; }
+  .wifi dl { display:grid; grid-template-columns:auto 1fr; gap:.5vw 1vw; align-items:baseline; }
+  .wifi dt { font-size:1.2vw; color:var(--suave); }
+  .wifi dd { font-size:2vw; font-weight:600; }
+  .horarios { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:1.8vw; }
+  .cardapio ul { list-style:none; display:flex; flex-direction:column; }
+  .cardapio li { display:flex; justify-content:space-between; gap:1vw; font-size:1.5vw; padding:.75vw 0; border-bottom:.08vw dashed var(--linha); }
+  .cardapio li:last-child { border-bottom:none; }
+  .cardapio .preco { color:var(--destaque); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .qrs { display:flex; flex-direction:column; gap:1.2vw; justify-content:space-between; }
+  .qr { display:flex; align-items:center; gap:1.4vw; }
+  .qr img { width:7.6vw; height:7.6vw; background:#fff; border-radius:.5vw; padding:.35vw; flex:none; }
+  .qr b { display:block; font-size:1.7vw; margin-bottom:.3vw; }
+  .qr span { font-size:1.2vw; color:var(--suave); }
+  footer { font-size:1.15vw; color:var(--suave); text-align:center; }
+  .exemplo { color:#e07a6b; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Bem-vindo ao <span>Hotel Nacional</span></h1>
+    <div id="relogio"></div>
+  </header>
+
+  <main>
+    <div class="coluna">
+      <section class="cartao wifi">
+        <img src="qr/wifi.svg" alt="QR do Wi-Fi">
+        <div>
+          <h2>Wi-Fi</h2>
+          <dl style="margin-top:.8vw">
+            <dt>Rede</dt><dd>Hotel_Nacional</dd>
+            <dt>Senha</dt><dd>Nacional@1</dd>
+          </dl>
+          <p class="suave" style="font-size:1.1vw;margin-top:.8vw">Aponte a câmera do celular para conectar.</p>
+        </div>
+      </section>
+      <div class="horarios">
+        <section class="cartao">
+          <h2>Café da manhã</h2>
+          <p class="grande">6h às 9h</p>
+          <p class="medio suave">Todos os dias</p>
+        </section>
+        <section class="cartao">
+          <h2>Check-out</h2>
+          <p class="grande">até 12h</p>
+          <p class="medio suave">Fale com a recepção</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="cartao cardapio">
+      <h2>Cardápio de lanches <span class="exemplo">(exemplo)</span></h2>
+      <ul>
+        <li><span>Misto quente</span><span class="preco">R$ 00,00</span></li>
+        <li><span>Sanduíche natural</span><span class="preco">R$ 00,00</span></li>
+        <li><span>Tapioca</span><span class="preco">R$ 00,00</span></li>
+        <li><span>Refrigerante lata</span><span class="preco">R$ 00,00</span></li>
+        <li><span>Água mineral</span><span class="preco">R$ 00,00</span></li>
+        <li><span>Suco natural</span><span class="preco">R$ 00,00</span></li>
+      </ul>
+      <p class="suave" style="font-size:1.2vw;margin-top:auto">Peça na recepção ou pelo WhatsApp.</p>
+    </section>
+
+    <section class="cartao qrs">
+      <div class="qr"><img src="qr/whatsapp.svg" alt=""><div><b>WhatsApp da recepção</b><span class="exemplo">número de exemplo</span></div></div>
+      <div class="qr"><img src="qr/sugestoes.svg" alt=""><div><b>Caixinha de sugestões</b><span class="exemplo">link de exemplo</span></div></div>
+      <div class="qr"><img src="qr/avaliacao.svg" alt=""><div><b>Avalie no Google</b><span class="exemplo">link de exemplo</span></div></div>
+    </section>
+  </main>
+
+  <footer>Aperte VOLTAR no controle para sair desta tela.</footer>
+
+<script>
+  function hora(){ var d=new Date(); document.getElementById('relogio').textContent=
+    d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+' · '+
+    d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+  hora(); setInterval(hora, 20000);
+  // Recarrega a cada 30 min para pegar mudanças sem mexer na TV.
+  setTimeout(function(){ location.reload(); }, 30*60*1000);
+</script>
+</body>
+</html>
