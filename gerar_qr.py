@@ -4,7 +4,7 @@ LINKS = {
     "wifi":      "WIFI:T:WPA;S:Hotel_Nacional;P:Nacional@1;;",
     "whatsapp":  "https://wa.me/5582900000000",            # EXEMPLO: número da recepção
     "sugestoes": "https://example.com/sugestoes",           # EXEMPLO: caixinha de sugestões
-    "avaliacao": "https://example.com/avaliacao-google",    # EXEMPLO: avaliação no Google
+    "avaliacao": "https://search.google.com/local/writereview?placeid=ChIJYXMQyJnVBQcRq8bmXOw8tl8",  # REAL (Manual da Marca)
 }
 pasta = pathlib.Path(__file__).parent / "qr"
 for nome, dado in LINKS.items():
